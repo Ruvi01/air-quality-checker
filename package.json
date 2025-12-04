@@ -1,0 +1,8 @@
+{
+  "name": "api-checker",
+  "version": "1.0.0",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "puppeteer": "^24.32.0"
+  }
+}

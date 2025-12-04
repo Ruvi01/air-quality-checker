@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Air Quality Checker</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fluid Background -->
+  <canvas id="fluidCanvas"></canvas>
+
+  <div id="app" class="centered">
+    <div class="card">
+
+      <header class="card-head">
+        <h1>Air Quality Checker</h1>
+        <div class="toggles">
+          <button id="themeToggle" class="glass-btn">Accent</button>
+          <button id="locBtn" class="glass-btn">Locate</button>
+        </div>
+      </header>
+
+      <div class="search-area">
+        <input id="cityInput" type="text" placeholder="Enter city name..." autocomplete="off" />
+        <div class="actions">
+          <button id="checkBtn" class="glass-btn">Check</button>
+          <button id="shareBtn" class="glass-btn">Share</button>
+        </div>
+
+        <div class="history-row">
+          <div id="history" class="history"></div>
+          <button id="clearHistory" class="glass-btn small">Clear</button>
+        </div>
+      </div>
+
+      <section id="resultArea" class="result hidden">
+        <div class="result-header">
+          <h2 id="cityName">—</h2>
+          <div id="aqiBadge" class="aqi-badge">—</div>
+        </div>
+
+        <div class="healthBox" id="healthBox">Status</div>
+
+        <div class="pollutants-and-gauge">
+          <div class="poll-col">
+            <h3>Pollutants</h3>
+            <ul id="pollutantList"></ul>
+          </div>
+
+          <div class="chart-col">
+            <h3>Today's AQI</h3>
+            <div id="gaugeWrap" class="gauge">
+              <canvas id="aqGauge"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <small id="updateInfo"></small>
+      </section>
+
+      <div id="offline" class="offline hidden">Offline — unable to fetch live data</div>
+
+      <footer class="card-foot">
+        <small>Replace your API token before publishing.</small>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Cursor FX -->
+  <div class="bubble"></div>
+  <div class="cursor"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
